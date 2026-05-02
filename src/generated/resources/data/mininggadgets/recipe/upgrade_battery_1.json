@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "u": {
+      "item": "mininggadgets:upgrade_empty"
+    }
+  },
+  "pattern": [
+    "qqq",
+    "quq",
+    "qqq"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mininggadgets:upgrade_battery_1"
+  }
+}

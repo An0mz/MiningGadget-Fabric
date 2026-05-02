@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "mininggadgets",
+  "version": "${version}",
+  "name": "Mining Gadgets",
+  "description": "Mining is better with lasers!",
+  "authors": [
+    "direwolf20",
+    "ErrorMikey"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Direwolf20-MC/MiningGadgets",
+    "issues": "https://github.com/Direwolf20-MC/MiningGadgets/issues",
+    "sources": "https://github.com/Direwolf20-MC/MiningGadgets"
+  },
+  "license": "MIT",
+  "icon": "mininggadgets-logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.direwolf20.mininggadgets.common.MiningGadgets"
+    ],
+    "client": [
+      "com.direwolf20.mininggadgets.client.ClientMiningGadgets"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": ">=0.107.0+1.21.1",
+    "minecraft": "~1.21.1"
+  },
+  "suggests": {
+    "cloth-config2": "*",
+    "jei": "*"
+  }
+}
+

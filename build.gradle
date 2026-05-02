@@ -1,0 +1,92 @@
+plugins {
+    id 'fabric-loom' version '1.8.12'
+    id 'maven-publish'
+}
+
+version = "${mod_version}"
+group = mod_group_id
+
+// All jar files from this folder will be added automatically as runtime mod dependencies
+def extraModsDir = "extra-mods"
+
+repositories {
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }           // Fabric maven
+    maven { url = "https://maven.shedaniel.me/" }           // Cloth Config
+    maven { url = "https://maven.blamejared.com" }           // JEI
+    maven { url = "https://www.cursemaven.com" }
+    maven { url = "https://maven.bai.lol" }                 // Team Reborn Energy
+}
+
+base {
+    archivesName = "[${minecraft_version}] ${mod_id}"
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // Cloth Config for configuration management
+    modImplementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    }
+
+    // Team Reborn Energy API
+    include modImplementation("teamreborn:energy:${project.energy_version}")
+
+    // JEI support
+    modCompileOnly "mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${jei_mc_version}-fabric-api:${jei_version}"
+    modRuntimeOnly "mezz.jei:jei-${jei_mc_version}-fabric:${jei_version}"
+
+    // Locally sourced extra mods for runtime (i.e. testing)
+    for (extraModJar in fileTree(dir: extraModsDir, include: '*.jar')) {
+        def basename = extraModJar.name.substring(0, extraModJar.name.length() - ".jar".length())
+        def versionSep = basename.lastIndexOf('-')
+        assert versionSep != -1
+        def artifactId = basename.substring(0, versionSep)
+        def version = basename.substring(versionSep + 1)
+        modRuntimeOnly "extra-mods:$artifactId:$version"
+    }
+}
+
+// Include generated sources
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+processResources {
+    inputs.property "version", project.version
+    filteringCharset "UTF-8"
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+

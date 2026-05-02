@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:quartz_block"
+    },
+    "g": {
+      "tag": "c:ingots/iron"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "u": {
+      "item": "mininggadgets:upgrade_battery_1"
+    }
+  },
+  "pattern": [
+    "qbq",
+    "gug",
+    "qbq"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mininggadgets:upgrade_battery_2"
+  }
+}

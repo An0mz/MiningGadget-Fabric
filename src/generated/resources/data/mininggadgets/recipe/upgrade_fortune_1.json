@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": {
+      "item": "minecraft:iron_block"
+    },
+    "l": {
+      "item": "minecraft:lapis_block"
+    },
+    "u": {
+      "item": "mininggadgets:upgrade_empty"
+    }
+  },
+  "pattern": [
+    "lgl",
+    "lul",
+    "lgl"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mininggadgets:upgrade_fortune_1"
+  }
+}

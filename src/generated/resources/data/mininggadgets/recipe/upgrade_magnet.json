@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    },
+    "u": {
+      "item": "mininggadgets:upgrade_empty"
+    }
+  },
+  "pattern": [
+    "rgr",
+    "iui",
+    "rgr"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mininggadgets:upgrade_magnet"
+  }
+}

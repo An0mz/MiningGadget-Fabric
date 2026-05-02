@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "minecraft:redstone_block"
+    },
+    "u": {
+      "item": "mininggadgets:upgrade_efficiency_4"
+    }
+  },
+  "pattern": [
+    "bbb",
+    "bub",
+    "bbb"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mininggadgets:upgrade_efficiency_5"
+  }
+}
